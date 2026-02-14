@@ -1,0 +1,109 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background:url("background.png") no-repeat center center/cover;
+  font-family: 'Dancing Script', cursive;
+  color:#b30000;
+}
+
+/* ---------------- BALLOONS ---------------- */
+
+.balloon-container{
+  position:fixed;
+  width:100%;
+  height:100%;
+  z-index:0;
+  overflow:hidden;
+}
+
+.balloon{
+  position:absolute;
+  bottom:-150px;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp{
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-120vh); }
+}
+
+/* ---------------- ENVELOPE SCREEN ---------------- */
+
+.envelope-screen{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:2;
+}
+
+.envelope{
+  width:600px;
+  cursor:pointer;
+  transition:0.8s ease;
+}
+
+.envelope:hover{
+  transform:scale(1.05);
+}
+
+.envelope.open{
+  transform: scale(1.3) rotateX(20deg);
+  opacity:0;
+}
+
+/* ---------------- MAIN CONTENT ---------------- */
+
+.container{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+  width:90%;
+  max-width:900px;
+  z-index:3;
+}
+
+.hidden{
+  display:none;
+}
+
+.title{
+  font-size:60px;
+  margin-bottom:25px;
+  text-shadow: 0 0 12px rgba(255,0,0,0.3);
+}
+
+#text{
+  font-size:36px;
+  min-height:200px;
+  margin-bottom:35px;
+  line-height:1.7;
+  text-shadow: 0 0 10px rgba(255,0,0,0.2);
+}
+
+button{
+  padding:14px 35px;
+  border:none;
+  border-radius:40px;
+  font-size:24px;
+  cursor:pointer;
+  background:white;
+  color:#b30000;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.1);
+  background:#b30000;
+  color:white;
+}
